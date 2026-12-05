@@ -17,7 +17,7 @@ const inquirySchema = new mongoose.Schema({
         required : true
     },
     messgae:{
-        type : string,
+        type : String,
         required : true
     },
     isRead:{

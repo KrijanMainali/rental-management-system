@@ -13,7 +13,7 @@ export const addProperty = async (req, res) => {
     try {
 
         let imageUrls = [];
-        if (req.files && files.length > 0) {
+        if (req.files && req.files.length > 0) {
             for (let files of req.files) {
                 const result = await uploadToCloudinary(files.buffer);
                 imageUrls.push(result.secure_url);
@@ -54,7 +54,7 @@ export const addProperty = async (req, res) => {
     }
 
     catch (error) {
-        console.error("Add_Property_error, error");
+        console.error("Add_Property_error", error);
         res.status(500).json({
             success: false,
             message: error.message || "internal server error while adding property"
@@ -353,7 +353,7 @@ export const getPropertyDetails = async (req, res) => {
 
         const isSellerChecking = visitorId === property.seller._id.toString();
 
-        if (!isSellerChecking && !property.viewedBy.includes(visitorId){
+        if (!isSellerChecking && !property.viewedBy.includes(visitorId)){
             property.views += 1;
             property.viewedBy.push(visitorId);
             await property.save();
