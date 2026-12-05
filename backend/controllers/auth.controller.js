@@ -7,7 +7,7 @@ import crypto from 'crypto';
 export const register = async (req, res) => {
     try {
         const { name, email, password, role } = req.body;
-        const userExists = await User.find({ email });
+        const userExists = await User.findOne({ email });
 
         if (userExists) {
             return res.status(400).json({
