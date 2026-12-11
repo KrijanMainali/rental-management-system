@@ -83,7 +83,7 @@ export const getAllProperties = async (req, res) => {
 
 //to delete a particular property
 
-export const deletePropert = async (req, res) => {
+export const deleteProperty = async (req, res) => {
     try {
         await Property.findByIdAndDelete(req.params.id);
 
@@ -177,7 +177,7 @@ export const getPendingSellers = async (req, res) => {
 
 //to approve a seller
 
-const approveSeller = async (req, res) => {
+export const approveSeller = async (req, res) => {
     try {
         const seller = await User.findById(req.params.id);
         if(!seller || seller.role !== "seller"){
